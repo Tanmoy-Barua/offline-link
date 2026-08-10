@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Offline Link</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- System fonts only — works with no internet -->
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="brand">Offline Link</p>
+        <p class="tagline">Each phone/browser is its own person — pick a name, then message others</p>
+        <p class="phone-url muted small" id="phoneUrl">Phone URL loading…</p>
+      </div>
+      <div class="link-pill" id="linkStatus">Checking link…</div>
+    </header>
+
+    <section class="panel warn" id="noWifiHelp">
+      <h2>Connect iPhone with no cellular</h2>
+      <p class="help-text">
+        Your screenshot shares <strong>from Wi‑Fi</strong>, so macOS hides the Wi‑Fi hotspot option.
+        Fix: share from <strong>Thunderbolt Bridge</strong>, then enable Wi‑Fi below.
+      </p>
+      <ol class="help-steps">
+        <li>Turn <strong>Internet Sharing OFF</strong>.</li>
+        <li><strong>Share your connection from:</strong> choose <strong>Thunderbolt Bridge</strong> (not Wi‑Fi).</li>
+        <li>Under <strong>To devices using</strong>, turn <strong>Wi‑Fi ON</strong> (this option appears after step 2).</li>
+        <li>Click <strong>Wi‑Fi Options…</strong> → name <code>OfflineLink</code> + password → <strong>OK</strong>.</li>
+        <li>Turn Internet Sharing <strong>ON</strong> → <strong>Start</strong>.</li>
+        <li>iPhone: join <code>OfflineLink</code> → open the Offline Link URL in Safari.</li>
+      </ol>
+      <div class="row">
+        <button type="button" id="openSharing" class="ghost">Open Sharing settings now</button>
+      </div>
+    </section>
+
+    <section class="panel identity">
+      <h2>You</h2>
+      <div class="row">
+        <label>Display name
+          <input id="displayName" maxlength="64" />
+        </label>
+        <label class="check"><input type="checkbox" id="isHub" /> Hub (always-on relay)</label>
+        <label class="check"><input type="checkbox" id="isFerry" /> Ferry (travel corridor)</label>
+      </div>
+      <div class="row">
+        <label class="grow">Corridor note
+          <input id="ferryCorridor" placeholder="e.g. CityA ↔ CityB bus" maxlength="80" />
+        </label>
+        <button id="saveIdentity" type="button">Save</button>
+      </div>
+      <p class="mono muted" id="deviceId"></p>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="section-head">
+          <h2>Nearby peers</h2>
+          <button type="button" id="refreshPeers" class="ghost">Refresh</button>
+        </div>
+        <ul id="peerList" class="peer-list"></ul>
+        <p class="muted small" id="peerEmpty">No peers yet. Start Offline Link on another device on the same Wi‑Fi or hotspot.</p>
+      </section>
+
+      <section class="panel compose">
+        <h2>Send</h2>
+        <label>Destination
+          <select id="toId"></select>
+        </label>
+        <label>Message
+          <textarea id="text" rows="4" placeholder="Write a message…"></textarea>
+        </label>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="urgent" /> Urgent text (extra replicas)</label>
+          <button id="sendMsg" type="button">Send message</button>
+        </div>
+        <div class="row file-row">
+          <input type="file" id="fileInput" />
+          <button id="sendFile" type="button" class="ghost">Send file</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Inbox (messages to you)</h2>
+        <ul id="inbox" class="msg-list"></ul>
+      </section>
+      <section class="panel">
+        <h2>Sent (your messages)</h2>
+        <ul id="outbox" class="msg-list"></ul>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

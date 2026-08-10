@@ -1,0 +1,4 @@
+aiohttp>=3.9.0,<4
+aiosqlite>=0.20.0,<1
+bleak>=0.22.0,<1
+bless>=0.2.6,<1
